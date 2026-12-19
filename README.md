@@ -1,16 +1,9 @@
-# Sanket & Karuna — Royal Indian Wedding Website (v4 Polished Build)
+# Sanket & Karuna — Royal Indian Wedding Website (v5 Final Build)
 
-Includes every approved refinement from v3 plus the full polish upgrade:
-1. **Custom Illustrated Backgrounds Everywhere:** Wired the pastel sage courtyard into Section 2 (`#invitation`) and the midnight-indigo starry palace into Section 8 (`#closing`) so every chapter matches seamlessly.
-2. **Scroll-Linked Parallax & Diya Flicker:** Gentle vertical parallax on palace scenes plus soft pulsing radial glow overlays on hanging brass lamps and diyas (reduced-motion safe).
-3. **Smooth Section Curtain Transitions:** Refined parchment gradient bridges connecting each scene.
-4. **Add to Calendar Buttons:** Discreet `+ Add to Calendar` links on Haldi & Sangeet, Wedding Ceremony, and Reception pre-filled with exact Mumbai IST timings and venue addresses.
-5. **Gallery Progress Dots:** Minimalist gold dot indicators beneath the Udaipur carousel that track swipes dynamically.
-6. **Optional Soundscape Toggle:** Top-right floating mute/unmute button (strictly paused by default). Add your own MP3 at `assets/audio/wedding-music.mp3` to enable.
-7. **WhatsApp Sharing Meta Tags:** Open Graph tags (`og:title`, `og:description`, `og:image`) configured for rich preview cards when shared via WhatsApp.
+## What's New in v5
+- **Sitting Indian Spitz (Jerry):** Replaced the running animation with a cute sitting white Indian Spitz right below *"With love and tail wags, Jerry"* featuring a gentle head tilt, occasional blink, and wagging fluffy tail.
+- **WhatsApp Link Preview Fix:** Added `assets/background/opening-palace.jpg` and updated `og:image` / `og:url` to use full absolute GitHub Pages URLs so WhatsApp reliably shows the royal preview thumbnail.
+- **Audio Ready:** Drop any soft instrumental MP3 named `wedding-music.mp3` into `assets/audio/` to enable the top-right mute/unmute button (paused by default until tapped).
 
-## Preview Locally
-Unzip and open `index.html` in Chrome, or serve via:
-```bash
-python3 -m http.server 8000
-```
+## Live URL
+`https://sanketbhalbar-a11y.github.io/sanket-karuna-wedding/`

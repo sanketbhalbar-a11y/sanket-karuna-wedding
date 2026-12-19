@@ -1092,3 +1092,54 @@ img {
   .lamp-glow { animation: none; opacity: 0.7; }
   .scene-bg img[data-parallax] { transform: none !important; }
 }
+
+/* =====================================================================
+   v5 UPDATE — Sitting Indian Spitz (Jerry) with head tilt & tail wag
+   ===================================================================== */
+.spitz-sitting-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.spitz-sitting-svg {
+  width: 78px;
+  height: auto;
+  overflow: visible;
+}
+
+.spitz-sit-head {
+  transform-origin: 56px 46px;
+  animation: spitzHeadTilt 3.6s ease-in-out infinite;
+}
+
+.spitz-sit-tail {
+  transform-origin: 32px 60px;
+  animation: spitzWagSit 0.65s ease-in-out infinite alternate;
+}
+
+.spitz-eye {
+  transform-origin: center 32px;
+  animation: spitzBlink 4.2s infinite;
+}
+
+@keyframes spitzHeadTilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  55% { transform: rotate(7deg); }
+  80% { transform: rotate(0deg); }
+}
+
+@keyframes spitzWagSit {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(14deg); }
+}
+
+@keyframes spitzBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spitz-sit-head, .spitz-sit-tail, .spitz-eye { animation: none; }
+}
