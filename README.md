@@ -7,3 +7,9 @@
 
 ## Live URL
 `https://sanketbhalbar-a11y.github.io/sanket-karuna-wedding/`
+
+## v6 Update
+- **Audio Auto-Start:** `script.js` now attempts to play `assets/audio/wedding-music.mp3` immediately on load and automatically starts on the guest's first tap or scroll if blocked by mobile browsers.
+
+## v7 Update
+- **Home Page Explore Cue:** Added a discreet bottom-centre `Swipe to Explore` pill with a gently animated downward chevron on `#opening` linking smoothly to `#invitation`.

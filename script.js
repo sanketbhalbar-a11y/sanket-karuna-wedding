@@ -218,24 +218,55 @@
     updateParallax();
   }
 
-  /* 2. Optional Soundscape Toggle (paused by default) */
+  /* 2. Ambient Soundscape (attempts autoplay + starts on first tap/scroll) */
   const musicBtn = document.getElementById("music-toggle");
   const bgAudio = document.getElementById("bg-music");
   if (musicBtn && bgAudio) {
-    musicBtn.addEventListener("click", () => {
+    let userManuallyPaused = false;
+
+    const setPlayingState = (playing) => {
+      musicBtn.classList.toggle("is-playing", playing);
+      musicBtn.setAttribute("aria-pressed", String(playing));
+      musicBtn.setAttribute("aria-label", playing ? "Pause wedding music" : "Play wedding music");
+    };
+
+    const removeFirstInteractionListeners = () => {
+      ["click", "touchstart", "scroll", "keydown"].forEach((evt) =>
+        window.removeEventListener(evt, tryPlay, { capture: true })
+      );
+    };
+
+    const tryPlay = () => {
+      if (userManuallyPaused || !bgAudio.paused) return;
+      bgAudio.play().then(() => {
+        setPlayingState(true);
+        removeFirstInteractionListeners();
+      }).catch(() => {
+        /* Browser blocked autoplay; will retry on first user interaction */
+      });
+    };
+
+    // Attempt to play immediately on page load
+    tryPlay();
+
+    // If blocked by the browser, start on the guest's very first tap/scroll
+    ["click", "touchstart", "scroll", "keydown"].forEach((evt) =>
+      window.addEventListener(evt, tryPlay, { capture: true, passive: true })
+    );
+
+    // Keep the top-right toggle button working as usual
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (bgAudio.paused) {
+        userManuallyPaused = false;
         bgAudio.play().then(() => {
-          musicBtn.classList.add("is-playing");
-          musicBtn.setAttribute("aria-pressed", "true");
-          musicBtn.setAttribute("aria-label", "Pause wedding music");
-        }).catch(() => {
-          /* Silently ignore if audio file isn't supplied yet */
-        });
+          setPlayingState(true);
+          removeFirstInteractionListeners();
+        }).catch(() => {});
       } else {
+        userManuallyPaused = true;
         bgAudio.pause();
-        musicBtn.classList.remove("is-playing");
-        musicBtn.setAttribute("aria-pressed", "false");
-        musicBtn.setAttribute("aria-label", "Play wedding music");
+        setPlayingState(false);
       }
     });
   }

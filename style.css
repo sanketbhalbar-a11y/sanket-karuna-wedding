@@ -1143,3 +1143,49 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .spitz-sit-head, .spitz-sit-tail, .spitz-eye { animation: none; }
 }
+
+/* =====================================================================
+   v7 UPDATE — Bottom-centre "Swipe to Explore" cue on Home Page
+   ===================================================================== */
+.home-explore-cue {
+  position: absolute;
+  bottom: 1.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 14px 6px;
+  border-radius: 999px;
+  background: rgba(248, 241, 229, 0.88);
+  border: 1px solid rgba(165, 124, 53, 0.35);
+  box-shadow: 0 4px 14px rgba(62, 43, 30, 0.14);
+  font-family: var(--font-sans);
+  font-size: clamp(0.46rem, 1.85vw, 0.54rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+
+.home-explore-arrow {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--gold-deep);
+  border-bottom: 1.5px solid var(--gold-deep);
+  transform: rotate(45deg);
+  animation: gentleExploreBounce 2s ease-in-out infinite;
+}
+
+@keyframes gentleExploreBounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.65; }
+  50% { transform: translateY(3px) rotate(45deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-explore-arrow { animation: none; }
+}
