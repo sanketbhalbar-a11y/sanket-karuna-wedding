@@ -1,116 +1,513 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4ead8">
-<meta name="description" content="Join Sanket and Karuna as they celebrate their wedding in Mumbai, February 2027.">
-<title>Sanket & Karuna — Wedding Celebration</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f1e5" />
+  <title>Sanket &amp; Karuna — Royal Wedding Invitation | 11 February 2027</title>
+  <meta name="description" content="With the blessings of the Almighty and our elders, we invite you to celebrate the wedding of Sanket &amp; Karuna on 09 &amp; 11 February 2027 in Mumbai. #KaruGotHerSanket" />
+
+  <!-- WhatsApp / Open Graph link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sanket &amp; Karuna — Royal Wedding Invitation" />
+  <meta property="og:description" content="With the blessings of the Almighty and our elders, we invite you to celebrate on 09 &amp; 11 February 2027 in Mumbai. #KaruGotHerSanket" />
+  <meta property="og:image" content="assets/background/opening-palace.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts: Calligraphic script + refined editorial serif + Devanagari-ready fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="preloader" id="preloader"><div class="preloader-ornament">❧</div><p>With the blessings of our families</p><span>Sanket <i>&</i> Karuna</span></div>
-<header class="nav">
-  <a class="brand" href="#home">S <span>&</span> K</a>
-  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav id="navlinks"><a href="#celebrations">Celebrations</a><a href="#gallery">Gallery</a><a href="#venues">Venues</a><a href="#blessings">With love</a></nav>
-</header>
-<main>
-<section class="hero" id="home">
-  <div class="hero-glow"></div><div class="arch">
-    <div class="arch-inner">
-      <img class="wedding-logo" src="assets/wedding-monogram.jpg" alt="Karugothersanket wedding monogram">
-      <p class="invocation">॥ श्री गणेशाय नमः ॥</p>
-      <p class="eyebrow">TOGETHER WITH OUR FAMILIES</p>
-      <h1><span>Sanket</span><em>&</em><span>Karuna</span></h1>
-      <div class="gold-rule"><b>✧</b></div>
-      <p class="hero-copy">joyfully invite you to celebrate<br>the beginning of their forever</p>
-      <div class="hero-date-wrap"><span class="date-label">SAVE THE DATE</span><p class="hero-date">11 <small>·</small> 02 <small>·</small> 2027</p><span class="date-subline">THURSDAY · MUMBAI</span></div>
-      <p class="hero-place">WEDDING CELEBRATIONS · FEBRUARY 2027</p>
-      <a class="cta" href="#celebrations">Explore the celebrations <span>↓</span></a>
+  <!-- Ambient falling rose petals canvas (non-blocking, reduced-motion aware) -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Optional ambient music toggle (strictly paused by default; supply assets/audio/wedding-music.mp3) -->
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="Play wedding music" aria-pressed="false" title="Toggle music">
+    <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <svg class="icon-playing" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/audio/wedding-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating mobile-first navigation -->
+  <nav class="floating-nav" aria-label="Wedding sections">
+    <a href="#opening" class="nav-pill is-active">Home</a>
+    <a href="#haldi-sangeet" class="nav-pill">Haldi</a>
+    <a href="#wedding" class="nav-pill">Wedding</a>
+    <a href="#reception" class="nav-pill">Reception</a>
+    <a href="#gallery" class="nav-pill">Gallery</a>
+    <a href="#venues" class="nav-pill">Venues</a>
+  </nav>
+
+  <main class="invitation-shell">
+
+    <!-- =========================================================
+         SECTION 1 — THE OPENING INVITATION
+         Minimalist Ganesha symbol, SK monogram shifted up,
+         single-line Sanket & Karuna, date, hashtag, and centered
+         countdown timer cleanly above the couple illustration.
+         ========================================================= -->
+    <section id="opening" class="palace-scene scene-opening" aria-label="Opening Wedding Invitation">
+      <div class="scene-bg" aria-hidden="true">
+        <img data-parallax src="assets/background/opening-palace.webp" alt="Royal Indian palace courtyard with Sanket and Karuna standing on a carved marble platform flanked by two mirrored peacocks and a blooming pink lotus" loading="eager" decoding="async" />
+        <span class="lamp-glow lamp-glow-left" aria-hidden="true"></span>
+        <span class="lamp-glow lamp-glow-right" aria-hidden="true"></span>
+      </div>
+
+      <div class="opening-arch-text">
+        <div class="ganesha-wrap reveal">
+          <img src="assets/logo/ganesha-icon.png" alt="Lord Ganesha symbol" class="ganesha-icon" />
+        </div>
+
+        <div class="monogram-wrap reveal delay-1">
+          <img
+            src="assets/logo/sk-monogram.png"
+            alt="SK Wedding Monogram — #KaruGotHerSanket"
+            class="sk-monogram"
+          />
+        </div>
+
+        <h1 class="couple-names-inline reveal delay-1">Sanket <span>&amp;</span> Karuna</h1>
+
+        <p class="opening-date reveal delay-2">
+          <time datetime="2027-02-11">11 February 2027</time>
+          <span class="dot-sep">&bull;</span>
+          <span>Mumbai</span>
+        </p>
+
+        <p class="hashtag-line reveal delay-2">#KaruGotHerSanket</p>
+
+        <div class="countdown-strip reveal delay-3" id="wedding-countdown" aria-live="polite">
+          <div class="cd-unit"><strong id="cd-days">--</strong><span>Days</span></div>
+          <span class="cd-sep">&bull;</span>
+          <div class="cd-unit"><strong id="cd-hours">--</strong><span>Hrs</span></div>
+          <span class="cd-sep">&bull;</span>
+          <div class="cd-unit"><strong id="cd-mins">--</strong><span>Mins</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
     </div>
+
+    <!-- =========================================================
+         SECTION 2 — THE WEDDING INVITATION
+         ("With blessings" removed, "The Wedding Invitation" enlarged)
+         ========================================================= -->
+    <section id="invitation" class="palace-scene scene-invitation" aria-label="Formal Wedding Invitation">
+      <div class="scene-bg" aria-hidden="true">
+        <img data-parallax src="assets/background/invitation-courtyard.webp" alt="" loading="lazy" decoding="async" />
+        <span class="lamp-glow lamp-glow-left" aria-hidden="true"></span>
+        <span class="lamp-glow lamp-glow-right" aria-hidden="true"></span>
+      </div>
+
+      <div class="invitation-arch-text">
+        <h2 class="invite-heading-large reveal">The Wedding Invitation</h2>
+        <div class="ornament-line reveal delay-1" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+        <p class="formal-invite-copy reveal delay-2">
+          “With the blessings of the Almighty and our elders, we invite you to grace the auspicious occasion of the wedding of <strong>Sanket &amp; Karuna</strong>.”
+        </p>
+        <div class="date-medallion reveal delay-3">
+          <span class="date-eyebrow">Auspicious Dates</span>
+          <strong class="date-value">09 &amp; 11 February 2027</strong>
+          <span class="date-sub">Mumbai, Maharashtra</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 3 — HALDI & SANGEET (No changes)
+         ========================================================= -->
+    <section id="haldi-sangeet" class="palace-scene scene-haldi" aria-label="Haldi and Sangeet Celebration">
+      <div class="scene-bg" aria-hidden="true">
+        <img data-parallax src="assets/background/haldi-sangeet-palace.webp" alt="" loading="lazy" decoding="async" />
+        <span class="lamp-glow lamp-glow-left" aria-hidden="true"></span>
+        <span class="lamp-glow lamp-glow-right" aria-hidden="true"></span>
+      </div>
+
+      <div class="haldi-arch-text">
+        <p class="event-eyebrow reveal">The Celebrations Begin</p>
+        <h2 class="event-title reveal delay-1">Haldi &amp; Sangeet</h2>
+
+        <div class="ornament-line ornament-magenta reveal delay-1" aria-hidden="true">
+          <span></span><i>✿</i><span></span>
+        </div>
+
+        <p class="event-invite-copy reveal delay-2">
+          “With hearts full of joy and the blessings of our loved ones, we invite you to share in the vibrant celebrations of Sanket &amp; Karuna.”
+        </p>
+
+        <div class="event-date-band reveal delay-2">
+          <span class="event-day">Tuesday</span>
+          <strong class="event-date">09 February 2027</strong>
+        </div>
+
+        <div class="timings-stack reveal delay-3">
+          <div class="timing-row">
+            <span class="timing-label">Haldi</span>
+            <span class="timing-dots" aria-hidden="true"></span>
+            <span class="timing-value">4:00 PM</span>
+          </div>
+          <div class="timing-row">
+            <span class="timing-label">Sangeet</span>
+            <span class="timing-dots" aria-hidden="true"></span>
+            <span class="timing-value">7:00 PM onwards</span>
+          </div>
+          <p class="timing-note">Followed by Dinner</p>
+        </div>
+
+        <div class="venue-block reveal delay-4">
+          <p class="venue-eyebrow">Venue</p>
+          <p class="venue-name">Gokul Nagari-II (A&amp;B) Society Compound</p>
+          <p class="venue-address">
+            Thakur Village, Kandivali East,<br />
+            Mumbai – 400101, India.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Gokul+Nagari-II+A%26B+Society+Compound+Thakur+Village+Kandivali+East+Mumbai+400101"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            Open in Google Maps &nearr;
+          </a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%26+Sangeet+%E2%80%94+Sanket+%26+Karuna&dates=20270209T103000Z/20270209T173000Z&details=Haldi+at+4%3A00+PM%2C+Sangeet+7%3A00+PM+onwards.+Followed+by+Dinner.&location=Gokul+Nagari-II+(A%26B)+Society+Compound%2C+Thakur+Village%2C+Kandivali+East%2C+Mumbai+400101" target="_blank" rel="noopener noreferrer" class="cal-link-pill">+ Add to Calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 4 — WEDDING CEREMONY (Maharashtrian Backdrop)
+         "Your presence..." moved to Reception section.
+         ========================================================= -->
+    <section id="wedding" class="palace-scene scene-wedding" aria-label="Wedding Ceremony">
+      <div class="scene-bg" aria-hidden="true">
+        <img data-parallax src="assets/background/wedding-maharashtrian.webp" alt="" loading="lazy" decoding="async" />
+        <span class="lamp-glow lamp-glow-left" aria-hidden="true"></span>
+        <span class="lamp-glow lamp-glow-right" aria-hidden="true"></span>
+      </div>
+
+      <div class="wedding-arch-text">
+        <p class="event-eyebrow reveal">The Sacred Union</p>
+        <h2 class="event-title reveal delay-1">Wedding Ceremony</h2>
+
+        <div class="ornament-line ornament-magenta reveal delay-1" aria-hidden="true">
+          <span></span><i>❀</i><span></span>
+        </div>
+
+        <p class="event-invite-copy reveal delay-2">
+          “With the blessings of the Almighty and our elders, we invite you to grace the auspicious occasion of the wedding of Sanket &amp; Karuna.”
+        </p>
+
+        <div class="event-date-band reveal delay-2">
+          <span class="event-day">Thursday</span>
+          <strong class="event-date">11 February 2027</strong>
+        </div>
+
+        <div class="timings-stack reveal delay-3">
+          <div class="timing-row">
+            <span class="timing-label">Muhurat</span>
+            <span class="timing-dots" aria-hidden="true"></span>
+            <span class="timing-value">11:39 AM</span>
+          </div>
+          <p class="timing-note">Followed by Lunch</p>
+        </div>
+
+        <div class="venue-block reveal delay-4">
+          <p class="venue-eyebrow">Venue</p>
+          <p class="venue-name">Maheshwari Ground</p>
+          <p class="venue-address">
+            Gorai Link Road, Borivali West,<br />
+            Mumbai, India.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            Open in Google Maps &nearr;
+          </a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+%E2%80%94+Sanket+%26+Karuna&dates=20270211T060900Z/20270211T093000Z&details=Muhurat+at+11%3A39+AM.+Followed+by+Lunch.&location=Maheshwari+Ground%2C+Gorai+Link+Road%2C+Borivali+West%2C+Mumbai" target="_blank" rel="noopener noreferrer" class="cal-link-pill">+ Add to Calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 5 — WEDDING RECEPTION (Evening Dusk Palace Backdrop)
+         No-gifts line moved here; Maheshwari Ground colour matches address.
+         ========================================================= -->
+    <section id="reception" class="palace-scene scene-reception" aria-label="Wedding Reception">
+      <div class="scene-bg" aria-hidden="true">
+        <img data-parallax src="assets/background/reception-evening.webp" alt="" loading="lazy" decoding="async" />
+        <span class="lamp-glow lamp-glow-left" aria-hidden="true"></span>
+        <span class="lamp-glow lamp-glow-right" aria-hidden="true"></span>
+      </div>
+
+      <div class="reception-arch-text">
+        <p class="event-eyebrow reveal">Evening Celebrations</p>
+        <h2 class="event-title reveal delay-1">Wedding Reception</h2>
+
+        <div class="ornament-line ornament-magenta reveal delay-1" aria-hidden="true">
+          <span></span><i>✧</i><span></span>
+        </div>
+
+        <p class="event-invite-copy reveal delay-2">
+          “With immense joy and gratitude, we invite you to join us in celebrating the beautiful beginning of a new journey for Sanket &amp; Karuna.”
+        </p>
+
+        <div class="event-date-band reveal delay-2">
+          <span class="event-day">Thursday</span>
+          <strong class="event-date">11 February 2027</strong>
+        </div>
+
+        <div class="timings-stack reveal delay-3">
+          <div class="timing-row">
+            <span class="timing-label">Reception</span>
+            <span class="timing-dots" aria-hidden="true"></span>
+            <span class="timing-value">7:00 PM onwards</span>
+          </div>
+          <p class="timing-note">Followed by Dinner</p>
+        </div>
+
+        <p class="no-gifts-note reveal delay-3">
+          “Your presence is our present. Your blessings are all we seek.”
+        </p>
+
+        <div class="venue-block reveal delay-4">
+          <p class="venue-eyebrow">Venue</p>
+          <p class="venue-name reception-venue-name">Maheshwari Ground</p>
+          <p class="venue-address reception-venue-addr">
+            Gorai Link Road, Borivali West,<br />
+            Mumbai, India.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            Open in Google Maps &nearr;
+          </a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception+%E2%80%94+Sanket+%26+Karuna&dates=20270211T133000Z/20270211T180000Z&details=Reception+7%3A00+PM+onwards.+Followed+by+Dinner.&location=Maheshwari+Ground%2C+Gorai+Link+Road%2C+Borivali+West%2C+Mumbai" target="_blank" rel="noopener noreferrer" class="cal-link-pill">+ Add to Calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 6 — UDAIPUR PRE-WEDDING GALLERY
+         Subtitle removed; 16 photos alternating lakeside / hillside
+         (udaipur-16.webp Save the Date completely excluded).
+         ========================================================= -->
+    <section id="gallery" class="gallery-section" aria-label="Udaipur Pre-Wedding Gallery">
+      <div class="section-header-compact reveal">
+        <p class="event-eyebrow">Captured Moments</p>
+        <h2 class="section-script magenta-script">Udaipur, with love</h2>
+      </div>
+
+      <div class="gallery-carousel" id="gallery-carousel" aria-label="Swipeable pre-wedding photo gallery">
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-03.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-03.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-01.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-01.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-04.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-04.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-02.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-02.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-06.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-06.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-05.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-05.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-07.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-07.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-08.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-08.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-09.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-09.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-10.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-10.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-11.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-11.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-13.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-13.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-12.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-12.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-14.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-14.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-15.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-15.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="gallery-slide" data-full="assets/gallery/udaipur-17.webp" aria-label="View pre-wedding photograph">
+            <img src="assets/gallery/udaipur-17.webp" alt="Sanket and Karuna pre-wedding photograph from Udaipur" loading="lazy" decoding="async" />
+          </button>
+      </div>
+
+      <div class="gallery-nav-row">
+        <button type="button" class="gallery-arrow" id="gal-prev" aria-label="Previous photo">&larr;</button>
+        <span class="gallery-hint">Swipe to Explore</span>
+        <button type="button" class="gallery-arrow" id="gal-next" aria-label="Next photo">&rarr;</button>
+      </div>
+      <div class="gallery-dots" id="gallery-dots" aria-label="Gallery slide indicators"></div>
+    </section>
+
+    <div class="scene-bridge" aria-hidden="true">
+      <div class="bridge-divider"><span></span><b>❖</b><span></span></div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 7 — VENUE DETAILS
+         ========================================================= -->
+    <section id="venues" class="venues-section" aria-label="Venue Details">
+      <div class="section-header-compact reveal">
+        <p class="event-eyebrow">Getting There</p>
+        <h2 class="section-script">Venue Details</h2>
+      </div>
+
+      <div class="venue-cards-stack">
+        <article class="venue-summary-card reveal">
+          <p class="event-eyebrow">Tuesday &bull; 09 February 2027</p>
+          <h3>Haldi &amp; Sangeet</h3>
+          <p class="vs-name">Gokul Nagari-II (A&amp;B) Society Compound</p>
+          <p class="vs-addr">Thakur Village, Kandivali East,<br />Mumbai – 400101, India.</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Gokul+Nagari-II+A%26B+Society+Compound+Thakur+Village+Kandivali+East+Mumbai+400101"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            Get Directions &nearr;
+          </a>
+        </article>
+
+        <article class="venue-summary-card reveal delay-1">
+          <p class="event-eyebrow">Thursday &bull; 11 February 2027</p>
+          <h3>Wedding &amp; Reception</h3>
+          <p class="vs-name">Maheshwari Ground</p>
+          <p class="vs-addr">Gorai Link Road, Borivali West,<br />Mumbai, India.</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            Get Directions &nearr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8 — CLOSING (Midnight Indigo Arch + Running Indian Spitz)
+         ========================================================= -->
+    <section id="closing" class="closing-scene closing-palace-bg" aria-label="Closing Blessings">
+      <div class="closing-arch">
+        <div class="closing-inner">
+          <p class="event-eyebrow gold-label reveal">With Gratitude &amp; Love</p>
+
+          <div class="closing-monogram-wrap reveal delay-1">
+            <img src="assets/logo/sk-monogram.png" alt="SK Wedding Monogram" class="sk-monogram closing-monogram" />
+          </div>
+
+          <h2 class="closing-names reveal delay-1">Sanket &amp; Karuna</h2>
+          <p class="closing-thanks reveal delay-2">
+            Thank you for being a cherished part of our journey. We look forward to celebrating together and seeking your blessings.
+          </p>
+          <p class="closing-hashtag reveal delay-2">#KaruGotHerSanket</p>
+
+          <div class="ornament-line ornament-gold reveal delay-2" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <p class="compliments-block reveal delay-3">
+            With best compliments from<br />
+            <strong>Pundalik, Savita &amp; Sanika Bhalbar</strong>
+          </p>
+
+          <p class="jerry-line reveal delay-4">With love and tail wags, Jerry</p>
+
+          <!-- Animated Indian Spitz (Jerry) running beneath the sign-off -->
+          <div class="spitz-track" aria-hidden="true">
+            <div class="spitz-runner">
+              <svg viewBox="0 0 110 72" class="spitz-svg" xmlns="http://www.w3.org/2000/svg">
+                <path class="spitz-tail" d="M22 36 C8 22, 10 8, 24 12 C32 14, 30 26, 26 32" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="2" stroke-linecap="round"/>
+                <rect class="spitz-leg leg-back-a" x="26" y="46" width="6" height="16" rx="3" fill="#F4EFE4"/>
+                <rect class="spitz-leg leg-back-b" x="34" y="46" width="6" height="16" rx="3" fill="#FFFDF8"/>
+                <ellipse cx="48" cy="40" rx="26" ry="15" fill="#FFFDF8"/>
+                <ellipse cx="64" cy="36" rx="14" ry="14" fill="#FFFDF8"/>
+                <rect class="spitz-leg leg-front-a" x="56" y="46" width="6" height="16" rx="3" fill="#F4EFE4"/>
+                <rect class="spitz-leg leg-front-b" x="64" y="46" width="6" height="16" rx="3" fill="#FFFDF8"/>
+                <circle cx="76" cy="27" r="12" fill="#FFFDF8"/>
+                <polygon points="68,18 65,6 75,16" fill="#FFFDF8"/>
+                <polygon points="78,17 82,6 86,18" fill="#FFFDF8"/>
+                <polygon points="69,16 67,9 73,15" fill="#F4CFC8"/>
+                <polygon points="79,16 82,9 84,16" fill="#F4CFC8"/>
+                <ellipse cx="87" cy="30" rx="7" ry="4.5" fill="#FFFDF8"/>
+                <circle cx="93" cy="29" r="2.2" fill="#2B1F1B"/>
+                <circle cx="80" cy="25" r="2" fill="#2B1F1B"/>
+                <path d="M89 33 Q92 38 87 37" fill="#E88496"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Accessible Lightbox for Gallery -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+    <button type="button" class="lightbox-close" aria-label="Close photograph">&times;</button>
+    <button type="button" class="lightbox-prev" aria-label="Previous photograph">&lsaquo;</button>
+    <img src="" alt="Pre-wedding photograph of Sanket and Karuna" />
+    <button type="button" class="lightbox-next" aria-label="Next photograph">&rsaquo;</button>
   </div>
-  <div class="side-flower flower-left">❀</div><div class="side-flower flower-right">❀</div>
-  <div class="scroll-note">SCROLL TO CELEBRATE <span>↓</span></div>
-</section>
 
-<section class="intro section reveal">
-  <p class="eyebrow">A JOYFUL BEGINNING</p>
-  <h2>Two families, one beautiful celebration.</h2>
-  <p class="intro-text">With the divine grace and blessings of all the Lordships, we invite you to be part of our most cherished moments.</p>
-  <div class="invocations"><span>Shri Gajanan Prasanna</span><i>✧</i><span>Om Sai Ram</span><i>✧</i><span>Shri Jotiba Prasanna</span><i>✧</i><span>Shri Mahalaxmi Prasanna</span><i>✧</i><span>Shri Mahadev Prasanna</span></div>
-</section>
-
-<section class="celebrations section" id="celebrations">
-  <div class="section-heading reveal"><p class="eyebrow">SAVE THE DATES</p><h2>Our celebrations</h2><p>Every moment is special. We would love to celebrate with you.</p></div>
-  <div class="event-grid">
-    <article class="event-card reveal">
-      <div class="event-art haldi-art"><span class="art-symbol">🌼</span><span class="art-label">THE TURMERIC CEREMONY</span></div>
-      <div class="event-content"><p class="event-kicker">TUESDAY · 09 FEBRUARY 2027</p><h3>Haldi Ceremony</h3><p class="event-time">4:00 PM</p><p class="event-venue">Gokul Nagari-II (A&B) Society Compound<br>Thakur Village, Kandivali – East, Mumbai – 400101</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gokul+Nagari-II+A%26B+Society+Compound+Thakur+Village+Kandivali+East+Mumbai+400101">View directions ↗</a></div>
-    </article>
-    <article class="event-card reveal">
-      <div class="event-art sangeet-art"><span class="art-symbol">🥁</span><span class="art-label">AN EVENING OF MUSIC</span></div>
-      <div class="event-content"><p class="event-kicker">TUESDAY · 09 FEBRUARY 2027</p><h3>Sangeet Night</h3><p class="event-time">7:00 PM onwards</p><p class="event-venue">Gokul Nagari-II (A&B) Society Compound<br>Thakur Village, Kandivali – East, Mumbai – 400101</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gokul+Nagari-II+A%26B+Society+Compound+Thakur+Village+Kandivali+East+Mumbai+400101">View directions ↗</a></div>
-    </article>
-    <article class="event-card featured reveal">
-      <div class="event-art wedding-art"><span class="art-symbol">🪷</span><span class="art-label">THE WEDDING CEREMONY</span></div>
-      <div class="event-content"><p class="event-kicker">THURSDAY · 11 FEBRUARY 2027</p><h3>Wedding Ceremony</h3><p class="event-time">Muhurat · 11:39 AM</p><p class="event-venue">Maheshwari Ground<br>Gorai Link Road, Borivali – West, Mumbai</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai">View directions ↗</a></div>
-    </article>
-    <article class="event-card reveal">
-      <div class="event-art reception-art"><span class="art-symbol">🥂</span><span class="art-label">AN EVENING TO REMEMBER</span></div>
-      <div class="event-content"><p class="event-kicker">THURSDAY · 11 FEBRUARY 2027</p><h3>Wedding Reception</h3><p class="event-time">7:00 PM onwards</p><p class="event-venue">Maheshwari Ground<br>Gorai Link Road, Borivali – West, Mumbai</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai">View directions ↗</a></div>
-    </article>
-  </div>
-</section>
-
-<section class="countdown section reveal">
-  <p class="eyebrow">THE COUNTDOWN BEGINS</p><h2>Until we say <i>“I do”</i></h2>
-  <div class="timer" id="countdown"><div><strong id="days">—</strong><span>DAYS</span></div><div><strong id="hours">—</strong><span>HOURS</span></div><div><strong id="minutes">—</strong><span>MINUTES</span></div><div><strong id="seconds">—</strong><span>SECONDS</span></div></div>
-  <p class="timer-note">11 February 2027 · 11:39 AM · Mumbai</p>
-</section>
-
-<section class="gallery section" id="gallery">
- <div class="section-heading reveal"><p class="eyebrow">A GLIMPSE OF FOREVER</p><h2>Pre-wedding moments</h2><p>A little preview of the memories we cannot wait to share.</p></div>
- <div class="gallery-scroll" aria-label="Swipe to explore our pre-wedding photographs"><div class="gallery-grid">
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-01.jpg" aria-label="Open Udaipur pre-wedding photograph 1"><img src="assets/gallery/udaipur-01.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 1" loading="lazy"><span>01</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-02.jpg" aria-label="Open Udaipur pre-wedding photograph 2"><img src="assets/gallery/udaipur-02.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 2" loading="lazy"><span>02</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-03.jpg" aria-label="Open Udaipur pre-wedding photograph 3"><img src="assets/gallery/udaipur-03.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 3" loading="lazy"><span>03</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-04.jpg" aria-label="Open Udaipur pre-wedding photograph 4"><img src="assets/gallery/udaipur-04.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 4" loading="lazy"><span>04</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-05.jpg" aria-label="Open Udaipur pre-wedding photograph 5"><img src="assets/gallery/udaipur-05.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 5" loading="lazy"><span>05</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-06.jpg" aria-label="Open Udaipur pre-wedding photograph 6"><img src="assets/gallery/udaipur-06.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 6" loading="lazy"><span>06</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-07.jpg" aria-label="Open Udaipur pre-wedding photograph 7"><img src="assets/gallery/udaipur-07.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 7" loading="lazy"><span>07</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-08.jpg" aria-label="Open Udaipur pre-wedding photograph 8"><img src="assets/gallery/udaipur-08.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 8" loading="lazy"><span>08</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-09.jpg" aria-label="Open Udaipur pre-wedding photograph 9"><img src="assets/gallery/udaipur-09.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 9" loading="lazy"><span>09</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-10.jpg" aria-label="Open Udaipur pre-wedding photograph 10"><img src="assets/gallery/udaipur-10.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 10" loading="lazy"><span>10</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-11.jpg" aria-label="Open Udaipur pre-wedding photograph 11"><img src="assets/gallery/udaipur-11.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 11" loading="lazy"><span>11</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-12.jpg" aria-label="Open Udaipur pre-wedding photograph 12"><img src="assets/gallery/udaipur-12.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 12" loading="lazy"><span>12</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-13.jpg" aria-label="Open Udaipur pre-wedding photograph 13"><img src="assets/gallery/udaipur-13.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 13" loading="lazy"><span>13</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-14.jpg" aria-label="Open Udaipur pre-wedding photograph 14"><img src="assets/gallery/udaipur-14.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 14" loading="lazy"><span>14</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-15.jpg" aria-label="Open Udaipur pre-wedding photograph 15"><img src="assets/gallery/udaipur-15.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 15" loading="lazy"><span>15</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-16.jpg" aria-label="Open Udaipur pre-wedding photograph 16"><img src="assets/gallery/udaipur-16.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 16" loading="lazy"><span>16</span></button>
-   <button class="gallery-tile reveal" data-photo="assets/gallery/udaipur-17.jpg" aria-label="Open Udaipur pre-wedding photograph 17"><img src="assets/gallery/udaipur-17.jpg" alt="Sanket and Karuna's Udaipur pre-wedding photograph 17" loading="lazy"><span>17</span></button>
- </div></div>
- <p class="gallery-hint">Swipe to explore our Udaipur memories <span aria-hidden="true">→</span></p>
-</section>
-
-<section class="venues section" id="venues">
- <div class="section-heading reveal"><p class="eyebrow">WE CAN'T WAIT TO SEE YOU</p><h2>Find your way</h2><p>Two locations, four celebrations, one unforgettable occasion.</p></div>
- <div class="venue-list">
-  <div class="venue-row reveal"><div><p class="event-kicker">09 FEBRUARY · HALDI & SANGEET</p><h3>Gokul Nagari-II (A&B) Society Compound</h3><p>Thakur Village, Kandivali – East, Mumbai – 400101</p></div><a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gokul+Nagari-II+A%26B+Society+Compound+Thakur+Village+Kandivali+East+Mumbai+400101">Open map ↗</a></div>
-  <div class="venue-row reveal"><div><p class="event-kicker">11 FEBRUARY · WEDDING & RECEPTION</p><h3>Maheshwari Ground</h3><p>Gorai Link Road, Borivali – West, Mumbai</p></div><a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Ground+Gorai+Link+Road+Borivali+West+Mumbai">Open map ↗</a></div>
- </div>
-</section>
-
-<section class="closing section" id="blessings">
- <div class="closing-ornament">❧</div><p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p><h2>We look forward to<br><i>celebrating with you.</i></h2>
- <div class="family-names"><div><span>GROOM'S FAMILY</span><b>Pundalik & Savita Bhalbar</b></div><div><span>BRIDE'S FAMILY</span><b>Gautam & Medha Kapadi</b></div></div>
- <p class="compliments">With best compliments from<br><strong>Pundalik, Savita & Sanika Bhalbar</strong></p>
- <div class="final-names">Sanket <i>&</i> Karuna</div><p class="final-date">11 · 02 · 2027</p>
-</section>
-</main>
-<footer>MADE WITH LOVE FOR <span>SANKET & KARUNA</span> · MUMBAI 2027</footer>
-<div class="lightbox" id="lightbox" aria-hidden="true"><button aria-label="Close photograph">×</button><img alt="Pre-wedding photograph"></div>
-<script src="script.js"></script>
-</body></html>
+  <script src="script.js"></script>
+</body>
+</html>
