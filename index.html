@@ -28,6 +28,7 @@
 
   <!-- Optional ambient music toggle (strictly paused by default; supply assets/audio/wedding-music.mp3) -->
   <button type="button" id="music-toggle" class="music-toggle" aria-label="Play wedding music" aria-pressed="false" title="Toggle music">
+    <span class="music-hint" id="music-hint">Tap for music</span>
     <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -85,8 +86,6 @@
 
         <p class="opening-date reveal delay-2">
           <time datetime="2027-02-11">11 February 2027</time>
-          <span class="dot-sep">&bull;</span>
-          <span>Mumbai</span>
         </p>
 
         <p class="hashtag-line reveal delay-2">#KaruGotHerSanket</p>
@@ -128,7 +127,7 @@
           <span></span><i>✦</i><span></span>
         </div>
         <p class="formal-invite-copy reveal delay-2">
-          “With the blessings of the Almighty and our elders, we invite you to grace the auspicious occasion of the wedding of <strong>Sanket &amp; Karuna</strong>.”
+          “With the blessings of the Almighty and our elders, we invite you to grace the auspicious occasion of the wedding of <strong class="nowrap-names">Sanket &amp; Karuna</strong>.”
         </p>
         <div class="date-medallion reveal delay-3">
           <span class="date-eyebrow">Auspicious Dates</span>
@@ -291,7 +290,7 @@
           “With immense joy and gratitude, we invite you to join us in celebrating the beautiful beginning of a new journey for Sanket &amp; Karuna.”
         </p>
 
-        <div class="event-date-band reveal delay-2">
+        <div class="event-date-plain reveal delay-2">
           <span class="event-day">Thursday</span>
           <strong class="event-date">11 February 2027</strong>
         </div>

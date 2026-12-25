@@ -13,3 +13,10 @@
 
 ## v7 Update
 - **Home Page Explore Cue:** Added a discreet bottom-centre `Swipe to Explore` pill with a gently animated downward chevron on `#opening` linking smoothly to `#invitation`.
+
+## v8 Update
+- **Home — Music Label:** Added a discreet `Tap for music` label beside the top-right audio icon; it disappears automatically once the music starts playing.
+- **Home — Date:** Removed `• Mumbai` beside `11 February 2027`.
+- **Page 2 — Couple Names:** Wrapped `Sanket & Karuna` in `white-space: nowrap` so it always stays on one line.
+- **Reception — Date & Day:** Removed the highlighted box/borders around `Thursday / 11 February 2027` so it sits cleanly and plainly.
+- **Link Thumbnail:** Confirmed `og:image` uses `assets/background/opening-palace.jpg`, which is the exact home page illustration without any timer box.
