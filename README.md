@@ -20,3 +20,6 @@
 - **Page 2 — Couple Names:** Wrapped `Sanket & Karuna` in `white-space: nowrap` so it always stays on one line.
 - **Reception — Date & Day:** Removed the highlighted box/borders around `Thursday / 11 February 2027` so it sits cleanly and plainly.
 - **Link Thumbnail:** Confirmed `og:image` uses `assets/background/opening-palace.jpg`, which is the exact home page illustration without any timer box.
+
+## v9 Update
+- **WhatsApp Preview Fix:** Compressed the thumbnail to under 200 KB as `assets/background/wa-preview-v2.jpg` and added `og:image:type`, `og:image:width`, and `og:image:height` meta tags in `index.html` to bypass WhatsApp caching.
